@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alcalie motion présentation</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, présentation interne d'agence
+   IDEA une salle de projection sobre, en noir et blanc : le film au centre, le logo en en-tête
+   PICTURE le lecteur vidéo 16:9, grand, encadré de jaune
+   COLOUR fond blanc, texte et logo noirs, cadre du lecteur jaune #FDFD8E
+   TYPE Poppins 700 (proche du lettrage du logo) + Poppins 400
+   LAYOUT logo et mention en haut, titre, lecteur pleine largeur ; sur téléphone même ordre, empilé */
+:root{color-scheme:light;--bg:#fff;--ink:#000;--screen:#000;--soft:#555}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg)}
+body{color:var(--ink);font:16px/1.55 Poppins,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;margin:0}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{padding-block:28px 8px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.logo{display:block;height:64px;width:auto}
+.tag{font-size:14px;color:var(--soft);border:1.5px solid var(--soft);border-radius:999px;padding:4px 14px;white-space:nowrap}
+main{padding-block:clamp(20px,4vw,44px) clamp(32px,5vw,64px)}
+h1{font-weight:700;font-size:clamp(32px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
+.lead{margin:0 0 clamp(20px,3vw,32px);font-size:17px;color:var(--soft);max-width:60ch}
+.player{position:relative;aspect-ratio:16/9;background:var(--screen);border-radius:16px;overflow:hidden;border:clamp(5px,.8vw,10px) solid #FDFD8E}
+.player video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;background:var(--screen)}
+.play{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-start;gap:12px;padding:clamp(12px,2.4vw,28px);background:none;border:0;cursor:pointer;color:#fff;font:500 clamp(14px,1.6vw,18px)/1 Poppins,Arial,sans-serif}
+.play i{font-style:normal}
+.play span{width:clamp(48px,6vw,72px);aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;transition:transform .2s}
+.play:hover span,.play:focus-visible span{transform:scale(1.08)}
+.play:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+.play svg{width:38%;height:38%;margin-left:8%;fill:var(--ink)}
+.pl{font-weight:500}
+.cta{display:flex;align-items:center;gap:12px}
+.stage{display:grid;gap:24px}
+@media(min-width:900px){.stage{grid-template-columns:minmax(0,1fr) 220px;align-items:end}.stage .facts{grid-template-columns:1fr;margin:0;border-top:0;border-left:1.5px solid var(--soft);padding:0 0 0 24px;gap:20px}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px 24px;margin:24px 0 0;padding:18px 0 0;border-top:1.5px solid var(--soft)}
+.facts dt{font-size:13px;color:var(--soft);margin:0}
+.facts dd{margin:2px 0 0;font-size:20px;font-weight:500;white-space:nowrap}
+footer{padding-block:0 32px;font-size:13px;color:var(--soft)}
+@media(max-width:600px){.logo{height:48px}header{padding-block:20px 4px}.player{border-radius:10px}}
+@media(prefers-reduced-motion:reduce){.play span{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <img class="logo" src="assets/logo-alcalie.png" alt="Alcalie">
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <h1>Motion de présentation</h1>
+    <p class="lead">L'animation de présentation de l'agence, version 3 ralentie, à visionner en plein écran.</p>
+
+    <div class="stage">
+    <div class="player">
+      <video id="film" preload="metadata" playsinline poster="assets/poster.jpg">
+        <source src="assets/Alcalie_motion_presentation_32s_V3-book-PDF-ralenti.mp4" type="video/mp4">
+        Votre navigateur ne lit pas cette vidéo.
+      </video>
+      <button class="play" id="play" type="button" aria-label="Lire la vidéo">
+        <i class="cta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l15-8.5z"/></svg></span><b class="pl">Lire le film</b></i>
+      </button>
+    </div>
+
+    <dl class="facts">
+      <div><dt>Durée</dt><dd>32 s</dd></div>
+      <div><dt>Format</dt><dd>1920 × 1080</dd></div>
+      <div><dt>Version</dt><dd>V3 ralentie</dd></div>
+      <div><dt>Date</dt><dd>Décembre 2026</dd></div>
+    </dl>
+    </div>
+  </div>
+</main>
+
+<footer class="band"><div class="wrap">Alcalie, agence de communication éditoriale.</div></footer>
+
+<script>
+{
+  const v = document.getElementById('film');
+  const b = document.getElementById('play');
+  b.addEventListener('click', () => {
+    b.hidden = true;
+    v.controls = true;
+    const p = v.play();
+    if (p && p.catch) p.catch(() => {});
+  });
+  v.addEventListener('ended', () => { v.controls = false; b.hidden = false; v.load(); });
+}
+</script>
+</body>
+</html>
